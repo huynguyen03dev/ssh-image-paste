@@ -58,6 +58,16 @@ ssh-paste-remote
 
 Then use `Ctrl+Shift+I` to paste an image, and `Ctrl+Shift+V` to paste the resulting path.
 
+## Compatibility
+
+This project is built specifically for **Linux Wayland (Hyprland) + kitty terminal**. It relies on:
+
+- `wl-paste` / `wl-copy` (Wayland clipboard)
+- `notify-send` (Linux desktop notifications)
+- Hyprland keybinds
+
+If you're on a different setup (macOS, X11, Windows/WSL, different compositor or terminal), the core idea still works — only the clipboard and keybind tools need swapping. Feed this repo to an AI coding agent (Claude, ChatGPT, Copilot, etc.) and ask it to adapt the scripts for your system. The logic is simple enough that it should be a quick modification.
+
 ## Files
 
 | File | Description |
