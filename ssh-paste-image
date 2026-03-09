@@ -1,0 +1,25 @@
+#!/bin/bash
+source "$HOME/.config/ssh-paste-host"
+REMOTE="${SSH_PASTE_HOST:?Set SSH_PASTE_HOST in ~/.config/ssh-paste-host}"
+REMOTE_DIR="/tmp"
+
+FILE="clip-$(date +%s).png"
+wl-paste --type image/png > "/tmp/$FILE" 2>/dev/null
+
+if [ ! -s "/tmp/$FILE" ]; then
+  notify-send "No image in clipboard" -t 2000
+  rm -f "/tmp/$FILE"
+  exit 1
+fi
+
+scp -q "/tmp/$FILE" "${REMOTE}:${REMOTE_DIR}/${FILE}"
+
+if [ $? -eq 0 ]; then
+  echo "${REMOTE_DIR}/${FILE}" | wl-copy
+  notify-send "Image pasted" "Path in clipboard: ${REMOTE_DIR}/${FILE}" -t 2000
+else
+  ERR=$(scp "/tmp/$FILE" "${REMOTE}:${REMOTE_DIR}/${FILE}" 2>&1)
+  notify-send "SCP failed" "$ERR" -t 5000
+fi
+
+rm -f "/tmp/$FILE"

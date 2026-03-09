@@ -1,0 +1,8 @@
+#!/bin/bash
+if [ -z "$1" ]; then
+  echo "Current: $(cat ~/.config/ssh-paste-host)"
+  echo "Usage: ssh-paste-remote user@host"
+  exit 0
+fi
+echo "SSH_PASTE_HOST=\"$1\"" > ~/.config/ssh-paste-host
+echo "SSH_PASTE_HOST set to $1"
